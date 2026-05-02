@@ -6,6 +6,7 @@ A Node.js command-line uploader for Cloudflare R2 built on top of `@aws-sdk/clie
 
 - Upload a single file or an entire directory to Cloudflare R2
 - Use CLI flags with `.env` fallback for omitted values
+- Preserve browser-friendly MIME types on uploaded objects
 - Show colored, readable terminal output with live progress updates
 - Generate JSON upload reports for auditing and troubleshooting
 
@@ -105,5 +106,6 @@ Each run writes a JSON report file into the configured report directory.
 
 - `--prefix /assets` is normalized to `assets/`
 - When uploading a directory, object keys mirror the directory structure
+- Uploaded objects include a detected `ContentType` based on the source file extension
 - The project uses native ES modules with `.js` files
 - A non-zero exit code is returned if any file upload fails
